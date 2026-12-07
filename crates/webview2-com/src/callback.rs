@@ -700,6 +700,104 @@ pub struct DragStartingEventHandler(
     Option<ICoreWebView2DragStartingEventArgs>,
 );
 
+#[event_callback]
+pub struct DedicatedWorkerCreatedEventHandler(
+    ICoreWebView2DedicatedWorkerCreatedEventHandler,
+    Option<ICoreWebView2>,
+    Option<ICoreWebView2DedicatedWorkerCreatedEventArgs>,
+);
+
+#[event_callback]
+pub struct DedicatedWorkerDedicatedWorkerCreatedEventHandler(
+    ICoreWebView2DedicatedWorkerDedicatedWorkerCreatedEventHandler,
+    Option<ICoreWebView2DedicatedWorker>,
+    Option<ICoreWebView2DedicatedWorkerCreatedEventArgs>,
+);
+
+#[event_callback]
+pub struct DedicatedWorkerDestroyingEventHandler(
+    ICoreWebView2DedicatedWorkerDestroyingEventHandler,
+    Option<ICoreWebView2DedicatedWorker>,
+    Option<IUnknown>,
+);
+
+#[event_callback]
+pub struct DedicatedWorkerWebMessageReceivedEventHandler(
+    ICoreWebView2DedicatedWorkerWebMessageReceivedEventHandler,
+    Option<ICoreWebView2DedicatedWorker>,
+    Option<ICoreWebView2WebMessageReceivedEventArgs>,
+);
+
+#[event_callback]
+pub struct FrameDedicatedWorkerCreatedEventHandler(
+    ICoreWebView2FrameDedicatedWorkerCreatedEventHandler,
+    Option<ICoreWebView2Frame>,
+    Option<ICoreWebView2DedicatedWorkerCreatedEventArgs>,
+);
+
+#[completed_callback]
+pub struct GetServiceWorkerRegistrationsCompletedHandler(
+    ICoreWebView2GetServiceWorkerRegistrationsCompletedHandler,
+    HRESULT,
+    Option<ICoreWebView2ServiceWorkerRegistrationCollectionView>,
+);
+
+#[completed_callback]
+pub struct GetSharedWorkersCompletedHandler(
+    ICoreWebView2GetSharedWorkersCompletedHandler,
+    HRESULT,
+    Option<ICoreWebView2SharedWorkerCollectionView>,
+);
+
+#[event_callback]
+pub struct ServiceWorkerActivatedEventHandler(
+    ICoreWebView2ServiceWorkerActivatedEventHandler,
+    Option<ICoreWebView2ServiceWorkerRegistration>,
+    Option<ICoreWebView2ServiceWorkerActivatedEventArgs>,
+);
+
+#[event_callback]
+pub struct ServiceWorkerDestroyingEventHandler(
+    ICoreWebView2ServiceWorkerDestroyingEventHandler,
+    Option<ICoreWebView2ServiceWorker>,
+    Option<IUnknown>,
+);
+
+#[event_callback]
+pub struct ServiceWorkerRegisteredEventHandler(
+    ICoreWebView2ServiceWorkerRegisteredEventHandler,
+    Option<ICoreWebView2ServiceWorkerManager>,
+    Option<ICoreWebView2ServiceWorkerRegisteredEventArgs>,
+);
+
+#[event_callback]
+pub struct ServiceWorkerRegistrationUnregisteringEventHandler(
+    ICoreWebView2ServiceWorkerRegistrationUnregisteringEventHandler,
+    Option<ICoreWebView2ServiceWorkerRegistration>,
+    Option<IUnknown>,
+);
+
+#[event_callback]
+pub struct ServiceWorkerWebMessageReceivedEventHandler(
+    ICoreWebView2ServiceWorkerWebMessageReceivedEventHandler,
+    Option<ICoreWebView2ServiceWorker>,
+    Option<ICoreWebView2WebMessageReceivedEventArgs>,
+);
+
+#[event_callback]
+pub struct SharedWorkerCreatedEventHandler(
+    ICoreWebView2SharedWorkerCreatedEventHandler,
+    Option<ICoreWebView2SharedWorkerManager>,
+    Option<ICoreWebView2SharedWorkerCreatedEventArgs>,
+);
+
+#[event_callback]
+pub struct SharedWorkerDestroyingEventHandler(
+    ICoreWebView2SharedWorkerDestroyingEventHandler,
+    Option<ICoreWebView2SharedWorker>,
+    Option<IUnknown>,
+);
+
 #[cfg(test)]
 mod test {
     use std::collections::BTreeSet;
