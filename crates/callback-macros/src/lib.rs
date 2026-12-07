@@ -80,7 +80,7 @@ fn impl_completed_callback(ast: &CallbackStruct) -> TokenStream {
             type #closure = CompletedClosure<#arg_1, #arg_2>;
 
             #[doc = #msg]
-            #[implement(#interface)]
+            #[implement(#interface, Agile = false)]
             #vis struct #name(::std::cell::UnsafeCell<Option<#closure>>);
 
             impl #name {
@@ -131,7 +131,7 @@ fn impl_completed_callback(ast: &CallbackStruct) -> TokenStream {
             type #closure = Box<dyn FnOnce(<#arg_1 as ClosureArg>::Output) -> ::windows::core::Result<()>>;
 
             #[doc = #msg]
-            #[implement(#interface)]
+            #[implement(#interface, Agile = false)]
             #vis struct #name(::std::cell::UnsafeCell<Option<#closure>>);
 
             impl #name {
@@ -216,7 +216,7 @@ fn impl_event_callback(ast: &CallbackStruct) -> TokenStream {
         type #closure = EventClosure<#arg_1, #arg_2>;
 
         #[doc = #msg]
-        #[implement(#interface)]
+        #[implement(#interface, Agile = false)]
         #vis struct #name(::std::cell::UnsafeCell<#closure>);
 
         impl #name {
@@ -228,7 +228,7 @@ fn impl_event_callback(ast: &CallbackStruct) -> TokenStream {
         }
 
         #[allow(non_snake_case)]
-        impl #interface_impl for  #name_impl {
+        impl #interface_impl for #name_impl {
             fn Invoke<'a>(
                 &self,
                 arg_1: <#arg_1 as InvokeArg<'a>>::Input,
