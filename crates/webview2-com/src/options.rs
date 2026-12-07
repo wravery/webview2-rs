@@ -39,7 +39,8 @@ use crate::{
     ICoreWebView2EnvironmentOptions5,
     ICoreWebView2EnvironmentOptions6,
     ICoreWebView2EnvironmentOptions7,
-    ICoreWebView2EnvironmentOptions8
+    ICoreWebView2EnvironmentOptions8,
+    Agile = false
 )]
 pub struct CoreWebView2EnvironmentOptions {
     additional_browser_arguments: UnsafeCell<String>,
@@ -632,7 +633,7 @@ impl ICoreWebView2EnvironmentOptions8_Impl for CoreWebView2EnvironmentOptions_Im
     }
 }
 
-#[implement(ICoreWebView2CustomSchemeRegistration)]
+#[implement(ICoreWebView2CustomSchemeRegistration, Agile = false)]
 pub struct CoreWebView2CustomSchemeRegistration {
     scheme_name: String,
     treat_as_secure: UnsafeCell<bool>,
