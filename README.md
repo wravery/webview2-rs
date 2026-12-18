@@ -37,6 +37,8 @@ The [update-bindings](./crates/update-bindings/src/main.rs) tool automatically d
 
 By default this crate uses the `WebView2LoaderStatic.lib` static library and does not need to redistribute `WebView2Loader.dll`. However, this doesn't work with the `*-pc-windows-gnu` targets instead of `*-pc-windows-msvc` (for example, when cross-compiling). For the `gnu` targets, it will link against the import lib for `WebView2Loader.dll` instead, and you will need to place this DLL next to your executable or in your `$PATH` so it can find the DLL at runtime.
 
+Either way, your application redistributes Microsoft's WebView2 loader, which is licensed under the WebView2 SDK license rather than this repo's MIT license. `update-bindings` copies that license from the NuGet package to [crates/bindings/LICENSE-WebView2-SDK.txt](./crates/bindings/LICENSE-WebView2-SDK.txt); include it with your application's third-party notices.
+
 ## Updating the WebView2 SDK
 
 You can tell the `update-bindings` tool to use a different version by updating `WEBVIEW2_VERSION` in `main.rs`:

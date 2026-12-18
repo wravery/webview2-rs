@@ -4,6 +4,7 @@ fn main() -> Result<()> {
     match webview2_nuget::install() {
         Ok(package_root) => {
             webview2_nuget::update_libs(&package_root)?;
+            webview2_nuget::update_license(&package_root)?;
 
             if webview2_nuget::update_declared_interfaces(&package_root)? {
                 println!("declared_interfaces.rs changed");
@@ -206,6 +207,20 @@ mod webview2_nuget {
             }
         }
 
+        Ok(())
+    }
+
+    /// The loader libraries are Microsoft's, under the license in the SDK package, which
+    /// must accompany them when they are redistributed. Ship it next to them.
+    pub fn update_license(package_root: &Path) -> super::Result<()> {
+        let mut license_src = package_root.to_path_buf();
+        license_src.push("LICENSE.txt");
+
+        let mut license_dest = get_bindings_dir()?;
+        license_dest.push("LICENSE-WebView2-SDK.txt");
+
+        println!("Copy from {license_src:?} -> {license_dest:?}");
+        fs::copy(license_src.as_path(), license_dest.as_path())?;
         Ok(())
     }
 
