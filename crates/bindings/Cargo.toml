@@ -5,7 +5,9 @@ description = "Bindings generated with the windows crate for the WebView2 COM AP
 edition.workspace = true
 rust-version.workspace = true
 repository.workspace = true
-license.workspace = true
+# The bindings are MIT; the WebView2 loader libraries in arm64/, x64/ and x86/ are
+# Microsoft's, under LICENSE-WebView2-SDK.txt from the Microsoft.Web.WebView2 package.
+license = "MIT AND BSD-3-Clause"
 keywords.workspace = true
 categories.workspace = true
 version.workspace = true
